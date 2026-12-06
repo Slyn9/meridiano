@@ -10,7 +10,8 @@ El sistema de diseño de DN Systems. Una sola fuente de colores, tipografía, ra
 | `resources/css/bridges/shadcn.css` | Hace que las variables de shadcn/ui (`--background`, `--primary`…) lean los tokens. | Apps con shadcn/ui |
 | `resources/css/bridges/air-system.css` | Hace que las variables propias de Air-System (`--accent`, `--bg-page`…) lean los tokens. | Air-System |
 | `resources/css/bridges/bootstrap.css` | Hace que Bootstrap 5.3 (variables `--bs-*`, componentes y utilidades de color) lea los tokens. | Apps con Bootstrap (Farmacy) |
-| `resources/css/recipes.css` | Clases `.dn-*`: la apariencia de cada componente, en CSS plano (sirve con o sin Tailwind). | Apps Blade |
+| `resources/css/recipes.css` | Clases `.dn-*`: la apariencia de cada componente, en CSS plano, sin capa. | Apps sin Tailwind (Bootstrap, CSS plano) |
+| `resources/css/recipes.layered.css` | Las mismas recetas dentro de la capa `components`, para que las utilidades de Tailwind (`hidden`, `flex`…) les ganen. | Apps con Tailwind v4 |
 | `resources/views/components/` | Componentes Blade `<x-dn::…>` y la paginación de Livewire `dn::pagination.livewire`. | Apps Blade/Livewire |
 | `resources/js/react/` | Componentes React (línea de tiempo, flujo de pasos, accesos rápidos, fila expandible, ícono), compilados por el Vite de la app vía el alias `@meridiano`. | Apps React |
 | `resources/icons/` | Íconos lucide incluidos (`<x-dn::icon>`, `<DnIcon>`, `dnIcon()` en `resources/js/dn-icon.js` para el JS de apps Blade), con su licencia ISC en `licenses/`. | Todas las apps |
@@ -40,7 +41,8 @@ En el CSS de entrada de la app (Vite), antes de cualquier regla propia:
 @import '../../vendor/slyn9/meridiano/resources/css/bridges/shadcn.css';     /* apps shadcn/ui */
 @import '../../vendor/slyn9/meridiano/resources/css/bridges/air-system.css'; /* Air-System, después de su global-theme.css */
 @import '../../vendor/slyn9/meridiano/resources/css/bridges/bootstrap.css';  /* apps Bootstrap, después de bootstrap.css y de los temas de plugins */
-@import '../../vendor/slyn9/meridiano/resources/css/recipes.css';            /* todas: los componentes Blade y React la usan */
+@import '../../vendor/slyn9/meridiano/resources/css/recipes.css';            /* apps sin Tailwind: los componentes Blade y React la usan */
+@import '../../vendor/slyn9/meridiano/resources/css/recipes.layered.css';    /* en su lugar, apps con Tailwind v4 (desde la 0.7.2) */
 ```
 
 Con Bootstrap, el tema oscuro necesita las dos marcas en `<html>`: `data-bs-theme="dark"` (Bootstrap) y la clase `dark` (Meridiano). El puente explica en su cabecera cómo traduce los roles: `secondary` es el neutro, `light` el relleno neutro tenue, y `dark`/`.text-light` conservan los valores fijos de Bootstrap.

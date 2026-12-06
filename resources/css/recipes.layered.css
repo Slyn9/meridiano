@@ -1,0 +1,11 @@
+/*
+ * Meridiano · recetas en la capa `components`, para apps con Tailwind v4.
+ *
+ * `recipes.css` no declara capa: en una app con Tailwind, sus reglas (por ejemplo
+ * `.dn-icon { display: inline-block }`) ganan a cualquier utilidad, que vive en la capa
+ * `utilities`, y `hidden`, `flex` o `dark:hidden` sobre un elemento `.dn-*` no hacen nada.
+ * Importar este archivo en lugar de `recipes.css` pone las recetas en `components`, por
+ * debajo de las utilidades, como espera Tailwind. Las apps sin Tailwind (Bootstrap, CSS
+ * plano) siguen importando `recipes.css`: con capa, perderían frente al CSS sin capa.
+ */
+@import './recipes.css' layer(components);

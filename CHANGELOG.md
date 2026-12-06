@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.2 — 2026-12-05
+
+Sin cambios de valores, clases ni componentes.
+
+- `resources/css/recipes.layered.css`: las recetas dentro de la capa `components`, para apps con Tailwind v4. Con `recipes.css` (sin capa) las recetas ganan a las utilidades: `hidden` o `dark:hidden` sobre un `DnIcon` no lo ocultaban, porque `.dn-icon` fija `display: inline-block`. Encontrado en RestApp (botón de tema). Las apps con Tailwind cambian su `@import` a este archivo; las de Bootstrap y CSS plano siguen con `recipes.css`, que no cambia. Prueba `tests/layers.test.mjs`.
+
 ## 0.7.1 — 2026-11-25
 
 - Puente Bootstrap: `.bg-white` y `.bg-body` respetan `bg-opacity` (antes pintaban la superficie opaca: un cuadro translúcido sobre una cabecera de color quedaba sólido y su ícono blanco, invisible). Encontrado al migrar las pantallas de Farmacy.

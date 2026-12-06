@@ -88,7 +88,8 @@ resolve: { alias: { '@meridiano': fileURLToPath(new URL('./vendor/slyn9/meridian
 ```
 
 ```css
-@import '../../vendor/slyn9/meridiano/resources/css/recipes.css';
+/* Apps React con Tailwind v4: las recetas en la capa components, así las utilidades les ganan (0.7.2). */
+@import '../../vendor/slyn9/meridiano/resources/css/recipes.layered.css';
 ```
 
 | Componente | Props |
