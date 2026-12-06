@@ -557,11 +557,11 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    height: 36px;
+    height: var(--dn-control-height-md);
     padding: 0 14px;
     color: var(--dn-text);
     font: inherit;
-    font-size: 14px;
+    font-size: var(--dn-control-font-size);
     font-weight: 500;
     white-space: nowrap;
     text-decoration: none;
@@ -624,18 +624,37 @@
 }
 
 .dn-btn--sm {
-    height: 32px;
+    height: var(--dn-control-height-sm);
     padding: 0 10px;
-    font-size: 13px;
+    font-size: calc(var(--dn-control-font-size) - 1px);
+}
+
+/* Botón grande (0.8): la acción principal de una pantalla táctil («Enviar a cocina»). */
+.dn-btn--lg {
+    height: var(--dn-control-height-lg);
+    padding: 0 20px;
+    font-size: calc(var(--dn-control-font-size) + 1px);
 }
 
 .dn-btn--icon {
-    width: 36px;
+    width: var(--dn-control-height-md);
     padding: 0;
 }
 
 .dn-btn--sm.dn-btn--icon {
-    width: 32px;
+    width: var(--dn-control-height-sm);
+}
+
+.dn-btn--lg.dn-btn--icon {
+    width: var(--dn-control-height-lg);
+}
+
+/* Botón de alternancia (0.8): una opción que se elige o no (un modificador en la hoja del
+   POS). El estado va en `aria-pressed`, que los lectores de pantalla anuncian. */
+.dn-btn--toggle[aria-pressed='true'] {
+    color: var(--dn-primary-strong);
+    background: var(--dn-primary-subtle);
+    border-color: var(--dn-primary);
 }
 
 /* ── Campos ───────────────────────────────────────────────────────── */
@@ -670,11 +689,11 @@
 .dn-textarea {
     width: 100%;
     min-width: 0;
-    height: 36px;
+    height: var(--dn-control-height-md);
     padding: 0 12px;
     color: var(--dn-text);
     font: inherit;
-    font-size: 14px;
+    font-size: var(--dn-control-font-size);
     background: var(--dn-surface);
     border: 1px solid var(--dn-control-border);
     border-radius: var(--dn-radius-control);
@@ -1630,4 +1649,411 @@ a.dn-process-label:focus-visible {
 
 .dn-row-detail[hidden] {
     display: none;
+}
+
+/* ── Operación (0.8): mesa, producto, cantidad y hoja inferior ─────── */
+
+/*
+ * Mesa del plano (`TableTile`). El estado se dice en texto, color e ícono (nunca solo color).
+ * Ocupa el tamaño que le da la app (posición y medidas del plano); en una lista, el mínimo.
+ */
+.dn-table-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 88px;
+    min-height: 88px;
+    padding: 10px 12px;
+    overflow: hidden;
+    color: var(--dn-text);
+    font: inherit;
+    text-align: left;
+    background: var(--dn-surface);
+    border: 1px solid var(--dn-divider);
+    border-radius: var(--dn-radius-card);
+    box-shadow: var(--dn-shadow-card);
+    cursor: pointer;
+}
+
+.dn-table-tile:focus-visible {
+    outline: 2px solid var(--dn-focus);
+    outline-offset: 2px;
+}
+
+.dn-table-tile[aria-pressed='true'] {
+    outline: 2px solid var(--dn-primary);
+    outline-offset: 2px;
+}
+
+.dn-table-tile--round {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 9999px;
+}
+
+.dn-table-tile-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.dn-table-tile-label {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.dn-table-tile-seats {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: var(--dn-text-muted);
+    font-size: 12px;
+}
+
+.dn-table-tile-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dn-table-tile-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    background: var(--dn-success);
+    border-radius: 9999px;
+}
+
+.dn-table-tile-meta {
+    display: block;
+    overflow: hidden;
+    font-family: var(--dn-font-mono);
+    font-size: 12px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dn-table-tile--free .dn-table-tile-status {
+    color: var(--dn-text-muted);
+}
+
+.dn-table-tile--occupied {
+    color: var(--dn-primary-strong);
+    background: var(--dn-primary-subtle);
+    border-color: var(--dn-primary-border);
+}
+
+.dn-table-tile--attention {
+    color: var(--dn-warning-text);
+    background: var(--dn-warning-subtle);
+    border-color: var(--dn-warning-border);
+}
+
+.dn-table-tile--bill {
+    color: var(--dn-danger-text);
+    background: var(--dn-danger-subtle);
+    border-color: var(--dn-danger-border);
+}
+
+.dn-table-tile--reserved {
+    color: var(--dn-info-text);
+    background: var(--dn-info-subtle);
+    border-color: var(--dn-info-border);
+}
+
+/* Bloqueada: borde punteado además del texto, sin bajar la opacidad (el contraste se mantiene). */
+.dn-table-tile--blocked {
+    color: var(--dn-text-muted);
+    background: var(--dn-neutral-subtle);
+    border-style: dashed;
+    border-color: var(--dn-control-border);
+    box-shadow: none;
+}
+
+.dn-table-tile--occupied .dn-table-tile-seats,
+.dn-table-tile--attention .dn-table-tile-seats,
+.dn-table-tile--bill .dn-table-tile-seats,
+.dn-table-tile--reserved .dn-table-tile-seats {
+    color: inherit;
+}
+
+/* Un cambio que pide acción («Por atender», «Cuenta») se marca una sola vez. */
+@media (prefers-reduced-motion: no-preference) {
+    .dn-table-tile--alert {
+        animation: dn-table-tile-alert 1.2s ease-out 1;
+    }
+}
+
+@keyframes dn-table-tile-alert {
+    0% {
+        box-shadow: 0 0 0 0 var(--dn-focus);
+    }
+
+    100% {
+        box-shadow: 0 0 0 12px transparent;
+    }
+}
+
+/*
+ * Mosaico de producto (`ProductTile`). Toda la tarjeta es el botón. Agotado: deshabilitado y con
+ * la etiqueta en texto. `--list` es la fila con miniatura del teléfono.
+ */
+.dn-product-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 120px;
+    min-height: 96px;
+    padding: 0;
+    overflow: hidden;
+    color: var(--dn-text);
+    font: inherit;
+    text-align: left;
+    background: var(--dn-surface);
+    border: 1px solid var(--dn-surface-border);
+    border-radius: var(--dn-radius-card);
+    box-shadow: var(--dn-shadow-card);
+    cursor: pointer;
+}
+
+.dn-product-tile:hover {
+    border-color: var(--dn-primary-border);
+}
+
+.dn-product-tile:focus-visible {
+    outline: 2px solid var(--dn-focus);
+    outline-offset: 2px;
+}
+
+.dn-product-tile:disabled,
+.dn-product-tile[aria-disabled='true'] {
+    cursor: not-allowed;
+}
+
+.dn-product-tile-media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--dn-neutral-subtle);
+}
+
+.dn-product-tile-media--empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dn-text-muted);
+}
+
+.dn-product-tile-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 10px 12px;
+}
+
+.dn-product-tile-name {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: var(--dn-control-font-size);
+    font-weight: 500;
+    line-height: 1.3;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.dn-product-tile-price {
+    flex-shrink: 0;
+    font-family: var(--dn-font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.dn-product-tile-flag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding: 0 8px;
+    color: var(--dn-on-danger);
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--dn-danger);
+    border-radius: 9999px;
+}
+
+.dn-product-tile:disabled .dn-product-tile-media,
+.dn-product-tile[aria-disabled='true'] .dn-product-tile-media {
+    filter: grayscale(1);
+}
+
+.dn-product-tile:disabled .dn-product-tile-name,
+.dn-product-tile:disabled .dn-product-tile-price,
+.dn-product-tile[aria-disabled='true'] .dn-product-tile-name,
+.dn-product-tile[aria-disabled='true'] .dn-product-tile-price {
+    color: var(--dn-text-muted);
+}
+
+.dn-product-tile--list {
+    flex-direction: row;
+    align-items: center;
+    min-height: 72px;
+    min-width: 0;
+}
+
+.dn-product-tile--list .dn-product-tile-media {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    aspect-ratio: auto;
+}
+
+.dn-product-tile--list .dn-product-tile-body {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.dn-product-tile--list .dn-product-tile-flag {
+    position: static;
+    margin-right: 12px;
+}
+
+/* Selector de cantidad (`QuantityStepper`): dos botones cuadrados y la cifra en medio. */
+.dn-stepper {
+    display: inline-flex;
+    align-items: center;
+    height: var(--dn-control-height-md);
+    overflow: hidden;
+    border: 1px solid var(--dn-control-border);
+    border-radius: var(--dn-radius-control);
+}
+
+.dn-stepper-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--dn-control-height-md);
+    height: 100%;
+    padding: 0;
+    color: var(--dn-text);
+    font: inherit;
+    background: var(--dn-surface);
+    border: 0;
+    cursor: pointer;
+}
+
+.dn-stepper-btn:hover {
+    background: var(--dn-neutral-subtle);
+}
+
+.dn-stepper-btn:focus-visible {
+    outline: 2px solid var(--dn-focus);
+    outline-offset: -2px;
+}
+
+.dn-stepper-btn:disabled {
+    color: var(--dn-text-muted);
+    cursor: not-allowed;
+    background: var(--dn-surface);
+}
+
+.dn-stepper-value {
+    min-width: calc(var(--dn-control-height-md) * 0.9);
+    padding: 0 4px;
+    font-family: var(--dn-font-mono);
+    font-size: var(--dn-control-font-size);
+    font-weight: 600;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Hoja inferior (`BottomSheet`, receta): el panel de un diálogo que sale desde abajo en el
+ * teléfono y la tablet vertical. El comportamiento (foco, Escape, velo) es del diálogo de cada
+ * stack (Radix, Alpine); la receta solo lo ubica y le da forma.
+ */
+.dn-bottom-sheet {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    max-height: 90dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+    color: var(--dn-text);
+    background: var(--dn-surface);
+    border-top: 1px solid var(--dn-surface-border);
+    border-radius: var(--dn-radius-dialog) var(--dn-radius-dialog) 0 0;
+    box-shadow: var(--dn-shadow-dialog);
+}
+
+.dn-bottom-sheet-handle {
+    width: 40px;
+    height: 4px;
+    flex-shrink: 0;
+    margin: 8px auto 0;
+    background: var(--dn-divider);
+    border-radius: 9999px;
+}
+
+.dn-bottom-sheet-header {
+    flex-shrink: 0;
+    padding: 12px 20px 8px;
+}
+
+.dn-bottom-sheet-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.dn-bottom-sheet-body {
+    flex: 1;
+    min-height: 0;
+    padding: 4px 20px 16px;
+    overflow-y: auto;
+}
+
+.dn-bottom-sheet-footer {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--dn-touch-gap);
+    justify-content: flex-end;
+    padding: 12px 20px;
+    border-top: 1px solid var(--dn-divider);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .dn-bottom-sheet[data-state='open'] {
+        animation: dn-bottom-sheet-in 200ms ease-out;
+    }
+}
+
+@keyframes dn-bottom-sheet-in {
+    from {
+        transform: translateY(100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
 }

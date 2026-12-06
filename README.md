@@ -31,7 +31,7 @@ El paquete se sirve desde su repositorio de GitHub (no se publica en Packagist n
 ```
 
 ```bash
-composer require slyn9/meridiano:^0.7
+composer require slyn9/meridiano:^0.8
 ```
 
 En el CSS de entrada de la app (Vite), antes de cualquier regla propia:

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.0 — 2026-12-06
+
+Densidad táctil y componentes de operación para el POS de RestApp. Sin cambios de valores: en la densidad compacta (la de siempre) todo mide igual que en la 0.7.
+
+- **Densidad:** tokens `--dn-control-height-sm/md/lg` (32/36/40 px), `--dn-control-font-size` (14 px) y `--dn-touch-gap` (8 px). Las zonas `.dn-density-touch` (44/48/56 px, texto de 16 px; POS y carta QR) y `.dn-density-kds` (48/56/64 px, texto de 18 px, separación de 12 px; cocina) los cambian dentro de un contenedor, igual que `.dn-theme-dark` cambia el tema; `.dn-density-compact` vuelve a la compacta. `.dn-btn`, `.dn-btn--sm`, `.dn-btn--icon` y los campos (`.dn-input`, `.dn-select`, `.dn-textarea`) leen esos tokens.
+- **Botones:** `.dn-btn--lg` (la acción principal de una pantalla táctil) y `.dn-btn--toggle` con `aria-pressed` (una opción que se elige, como un modificador).
+- **Componentes nuevos, en React y Blade:** `TableTile` / `<x-dn::table-tile>` (mesa del plano con los 6 estados: libre, reservada, ocupada, por atender, cuenta, bloqueada; texto, color e ícono, y una marca única al pasar a un estado que pide acción), `ProductTile` / `<x-dn::product-tile>` (mosaico o fila con miniatura; agotado deshabilitado y dicho en texto) y `QuantityStepper` / `<x-dn::quantity-stepper>`.
+- **Receta `BottomSheet`** (`.dn-bottom-sheet` con `-handle`, `-header`, `-title`, `-body` y `-footer`): el panel de un diálogo que sale desde abajo en el teléfono. El comportamiento sigue siendo del diálogo de cada stack.
+- **41 íconos** gastronómicos, de operación y de alérgenos (`utensils`, `chef-hat`, `soup`, `beef`, `fish`, `cup-soda`, `concierge-bell`, `hand-platter`, `armchair`, `timer`, `alarm-clock`, `bell-ring`, `split`, `merge`, `wheat`, `milk`, `egg`, `nut`, `vegan`, `wheat-off`, `milk-off`, `move` y otros; 251 en total), verificados contra lucide-react 0.475.0.
+- Las animaciones nuevas solo corren con `prefers-reduced-motion: no-preference`. Prueba `tests/operations.test.mjs`: medidas de cada densidad, recetas sin colores literales, la familia de color de cada estado de mesa y los mismos estados, textos e íconos en React y Blade.
+
 ## 0.7.3 — 2026-12-06
 
 Sin cambios de valores, clases ni componentes.

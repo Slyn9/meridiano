@@ -176,3 +176,35 @@
     --dn-shadow-dialog: 0 20px 48px 0 rgb(0 0 0 / 0.55), 0 4px 12px 0 rgb(0 0 0 / 0.35);
     --dn-overlay: rgb(0 0 0 / 0.6);
 }
+
+/*
+ * Densidad (0.8): el alto de los controles, el tamaño de su texto y la separación mínima entre
+ * objetivos táctiles. Compacta por defecto (administración). `.dn-density-touch` (POS, carta QR)
+ * y `.dn-density-kds` (pantallas de cocina) la cambian dentro de una zona, igual que
+ * `.dn-theme-dark` cambia el tema; `.dn-density-compact` la devuelve a la compacta. Va aparte
+ * de los temas para que un `.dn-theme-*` dentro de una zona táctil no la reinicie.
+ */
+:root,
+.dn-density-compact {
+    --dn-control-height-sm: 32px;
+    --dn-control-height-md: 36px;
+    --dn-control-height-lg: 40px;
+    --dn-control-font-size: 14px;
+    --dn-touch-gap: 8px;
+}
+
+.dn-density-touch {
+    --dn-control-height-sm: 44px;
+    --dn-control-height-md: 48px;
+    --dn-control-height-lg: 56px;
+    --dn-control-font-size: 16px;
+    --dn-touch-gap: 8px;
+}
+
+.dn-density-kds {
+    --dn-control-height-sm: 48px;
+    --dn-control-height-md: 56px;
+    --dn-control-height-lg: 64px;
+    --dn-control-font-size: 18px;
+    --dn-touch-gap: 12px;
+}

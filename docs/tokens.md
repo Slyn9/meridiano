@@ -78,6 +78,20 @@ Un color de estado usado **como texto** siempre es su variante `-text`: el relle
 | `--dn-tab-indicator` | Grosor de la barra bajo la pestaña activa |
 | `--dn-font-sans` / `--dn-font-mono` | Familias tipográficas (cada app carga sus fuentes) |
 
+## Densidad (0.8)
+
+Medidas de los controles según el dispositivo. La compacta es la de siempre; una zona táctil o de cocina se marca con una clase en su contenedor (como `.dn-theme-dark`), y todo lo que lee estos tokens dentro de ella crece. La densidad va aparte de los temas, así que un `.dn-theme-*` dentro de una zona táctil no la reinicia.
+
+| Token | Compacta (`:root`, `.dn-density-compact`) | Táctil (`.dn-density-touch`) | Cocina (`.dn-density-kds`) |
+| --- | --- | --- | --- |
+| `--dn-control-height-sm` | 32 px | 44 px | 48 px |
+| `--dn-control-height-md` | 36 px | 48 px | 56 px |
+| `--dn-control-height-lg` | 40 px | 56 px | 64 px |
+| `--dn-control-font-size` | 14 px | 16 px | 18 px |
+| `--dn-touch-gap` | 8 px | 8 px | 12 px |
+
+Una app con un sistema de componentes propio (los botones de shadcn) usa los mismos tokens para sus alturas (`h-(--dn-control-height-md)`), y así también crecen dentro de la zona.
+
 ## Contraste
 
 `tests/contrast.test.mjs` define cada par que se mide (texto sobre fondo, texto sobre tarjeta, texto del botón, texto de cada insignia, borde de campo, foco) y su mínimo: 4,5:1 para texto (WCAG 2.1, 1.4.3) y 3:1 para bordes de control y foco (1.4.11). Cambiar un valor implica correr `npm test`.
