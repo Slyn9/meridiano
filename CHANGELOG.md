@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.3 — 2026-12-06
+
+Sin cambios de valores, clases ni componentes.
+
+- Pestañas (`.dn-tabs`): la línea inferior pasa de borde a sombra interior y `.dn-tab` deja el margen negativo de 1 px. Ese píxel desbordaba el contenedor, que con `overflow-x: auto` mostraba una barra de desplazamiento vertical junto a las pestañas. Se ve igual. Encontrado en el Panel DN de RestApp. Prueba `tests/tabs.test.mjs`.
+
 ## 0.7.2 — 2026-12-05
 
 Sin cambios de valores, clases ni componentes.

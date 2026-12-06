@@ -954,15 +954,17 @@
 
 /* ── Pestañas ─────────────────────────────────────────────────────── */
 
+/* La línea inferior es una sombra interior y no un borde: con un borde, la barra de la pestaña
+   activa debía bajar 1 px (margen negativo) para taparlo, y ese píxel desbordaba el contenedor,
+   que con `overflow-x: auto` mostraba una barra de desplazamiento vertical. */
 .dn-tabs {
     display: flex;
     gap: 24px;
     overflow-x: auto;
-    border-bottom: 1px solid var(--dn-divider);
+    box-shadow: inset 0 -1px 0 var(--dn-divider);
 }
 
 .dn-tab {
-    margin-bottom: -1px;
     padding: 10px 0;
     color: var(--dn-text-muted);
     font: inherit;
