@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.1 — 2026-12-13
+
+Aditiva: una receta nueva, sin cambios de valores ni de clases existentes.
+
+- **`.dn-attention`**: marca una sola vez, con un anillo de advertencia (`--dn-warning`) que se abre y se apaga, algo que cambió y hay que leer. La usa la pantalla de cocina de RestApp cuando una comanda en curso se modifica o se anula; para marcar otra vez, la app vuelve a montar el elemento. Solo se anima con `prefers-reduced-motion: no-preference`, como las animaciones de la 0.8.0. Prueba `tests/operations.test.mjs`.
+
 ## 0.8.0 — 2026-12-06
 
 Densidad táctil y componentes de operación para el POS de RestApp. Sin cambios de valores: en la densidad compacta (la de siempre) todo mide igual que en la 0.7.

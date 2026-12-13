@@ -2057,3 +2057,25 @@ a.dn-process-label:focus-visible {
         transform: translateY(0);
     }
 }
+
+/*
+ * Atención (`.dn-attention`): algo que cambió y hay que leer (una comanda modificada o anulada en
+ * la pantalla de cocina) se marca una sola vez con un anillo de advertencia que se abre y se apaga,
+ * como `.dn-table-tile--alert`. Para marcarlo otra vez, la app vuelve a montar el elemento. Con el
+ * movimiento reducido no se anima: la marca en texto del componente basta.
+ */
+@media (prefers-reduced-motion: no-preference) {
+    .dn-attention {
+        animation: dn-attention 1.2s ease-out 1;
+    }
+}
+
+@keyframes dn-attention {
+    0% {
+        box-shadow: 0 0 0 0 var(--dn-warning);
+    }
+
+    100% {
+        box-shadow: 0 0 0 16px transparent;
+    }
+}

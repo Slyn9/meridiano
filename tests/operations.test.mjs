@@ -73,7 +73,7 @@ test('cada estado de mesa tiene su receta y usa la familia de color de su estado
 });
 
 test('las animaciones respetan el movimiento reducido', () => {
-    for (const name of ['dn-table-tile-alert', 'dn-bottom-sheet-in']) {
+    for (const name of ['dn-table-tile-alert', 'dn-bottom-sheet-in', 'dn-attention']) {
         const use = OPERATION.indexOf(`animation: ${name}`);
         assert.ok(use > 0, name);
         const media = OPERATION.lastIndexOf('@media (prefers-reduced-motion: no-preference)', use);
