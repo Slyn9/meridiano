@@ -81,6 +81,25 @@ test('las animaciones respetan el movimiento reducido', () => {
     }
 });
 
+test('la fila de carta (0.8.2) pone la foto a la derecha y la etiqueta de agotado en el flujo', () => {
+    assert.match(rule(recipes, '.dn-product-tile--menu'), /flex-direction:\s*row;/);
+    assert.match(rule(recipes, '.dn-product-tile--menu .dn-product-tile-media'), /order:\s*2/);
+    assert.match(rule(recipes, '.dn-product-tile--menu .dn-product-tile-flag'), /position:\s*static/);
+    assert.match(rule(recipes, '.dn-product-tile-description'), /-webkit-line-clamp:\s*2/);
+    assert.match(rule(recipes, '.dn-product-tile-description'), /color:\s*var\(--dn-text-muted\)/);
+});
+
+test('React y Blade ofrecen los mismos layouts de producto y las mismas partes', () => {
+    const tsx = readFileSync(new URL('../resources/js/react/product-tile.tsx', import.meta.url), 'utf8');
+    const blade = readFileSync(new URL('../resources/views/components/product-tile.blade.php', import.meta.url), 'utf8');
+    assert.match(tsx, /layout\?: 'tile' \| 'list' \| 'menu'/);
+    for (const part of ['description', 'meta', 'flag', 'price', 'name']) {
+        assert.ok(tsx.includes(`dn-product-tile-${part}`), `React sin ${part}`);
+        assert.ok(blade.includes(`dn-product-tile-${part}`), `Blade sin ${part}`);
+    }
+    assert.ok(blade.includes("'dn-product-tile--menu' => $menu"));
+});
+
 test('React y Blade comparten los estados de mesa, sus textos y sus íconos', () => {
     const tsx = readFileSync(new URL('../resources/js/react/table-tile.tsx', import.meta.url), 'utf8');
     const blade = readFileSync(new URL('../resources/views/components/table-tile.blade.php', import.meta.url), 'utf8');

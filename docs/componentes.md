@@ -115,7 +115,7 @@ Para pantallas táctiles: van dentro de una zona `.dn-density-touch` (ver [token
 | Componente | Cuándo usarlo | Reglas |
 | --- | --- | --- |
 | **Mesa** (`TableTile`) | Cada mesa del plano de un POS, o de su lista en el teléfono. | Toda la mesa es un botón con el nombre «Mesa 5, Ocupada, 00:42 · S/ 86.50, Ana». Seis estados derivados de la operación, cada uno con texto, color de su familia e ícono: **libre** (superficie, punto de éxito), **reservada** (info, `calendar-check`), **ocupada** (acento, `users-round`), **por atender** (advertencia, `bell-ring`; el ícono cambia según el motivo: `qr-code`, `hand-platter`), **cuenta** (peligro, `receipt`) y **bloqueada** (neutro con borde punteado, `ban`; sin bajar la opacidad). Hasta dos líneas de detalle en cifra monoespaciada: tiempo y monto, y el mozo. `selected` marca la mesa cuyo panel está abierto (`aria-pressed`). `alert` resalta una vez el paso a «por atender» o «cuenta» (nunca en bucle; sin animación con movimiento reducido). La posición y el tamaño en el plano son de la app; `round` la dibuja circular (sin sillas, que no caben). |
-| **Producto** (`ProductTile`) | El mosaico de la toma de pedido y de la carta QR; la fila con miniatura en el teléfono (`list`). | Toda la tarjeta es el botón. Foto 4:3 o, sin foto, un ícono del plato sobre un fondo tenue. Nombre en dos líneas como máximo; precio en cifra monoespaciada, ya formateado por la app. **Agotado:** el botón queda deshabilitado, la foto en grises y la etiqueta «Agotado» lo dice en texto (nunca solo el gris). Mínimo 120 × 96 px. |
+| **Producto** (`ProductTile`) | El mosaico de la toma de pedido y de la carta QR; la fila con miniatura en el teléfono (`list`); la fila de una carta para el comensal (`menu`, 0.8.2), con la descripción, los alérgenos y la foto a la derecha. | Toda la tarjeta es el botón. Foto 4:3 o, sin foto, un ícono del plato sobre un fondo tenue. Nombre en dos líneas como máximo; precio en cifra monoespaciada, ya formateado por la app. **Agotado:** el botón queda deshabilitado, la foto en grises y la etiqueta «Agotado» lo dice en texto (nunca solo el gris). Mínimo 120 × 96 px. |
 | **Cantidad** (`QuantityStepper`) | Cantidad de un ítem o de un modificador. | Un grupo con nombre («Cantidad de Lomo saltado»), dos botones cuadrados «Quitar uno» y «Agregar uno» y la cifra en medio, anunciada al cambiar (`aria-live`). Los botones se deshabilitan en el mínimo y el máximo. |
 | **Hoja inferior** (`.dn-bottom-sheet`, receta) | El diálogo de una pantalla táctil en el teléfono o la tablet vertical: la hoja de modificadores, el cobro paso a paso. En horizontal, un diálogo centrado. | Solo da forma y posición (abajo, ancho completo, esquinas superiores redondeadas, `max-height: 90dvh`, margen para la zona segura). El foco, Escape y el velo los pone el diálogo de cada stack (Radix en React, Alpine en Blade). Estructura: `-handle` (decorativo), `-header` con `-title`, `-body` (se desplaza) y `-footer` con la acción principal. |
 | **Botón grande y de alternancia** | `.dn-btn--lg`: la única acción principal de una pantalla táctil («Enviar a cocina»). `.dn-btn--toggle`: una opción que se elige, como el término de la carne. | La alternancia lleva su estado en `aria-pressed` (los lectores de pantalla lo anuncian); elegida, se pinta con el acento tenue. |
@@ -125,7 +125,7 @@ Para pantallas táctiles: van dentro de una zona `.dn-density-touch` (ver [token
 | Componente | Props | Ejemplo |
 | --- | --- | --- |
 | `table-tile` | `label`, `status` (`free`, `reserved`, `occupied`, `attention`, `bill`, `blocked`), `statusLabel`, `icon`, `shape` (`square`, `rect`, `round`), `seats`, `meta`, `detail`, `selected`, `alert` | `<x-dn::table-tile label="5" status="occupied" :seats="4" meta="00:42 · S/ 86.50" detail="Ana" wire:click="open(5)" />` |
-| `product-tile` | `name`, `price`, `image`, `icon`, `soldOut`, `soldOutLabel`, `layout` (`tile`, `list`) | `<x-dn::product-tile name="Lomo saltado" price="S/ 39.00" :image="$product->photo_url" :sold-out="$product->sold_out" />` |
+| `product-tile` | `name`, `price`, `image`, `icon`, `soldOut`, `soldOutLabel`, `layout` (`tile`, `list`, `menu`), `description` y `meta` (solo `menu`) | `<x-dn::product-tile name="Lomo saltado" price="S/ 39.00" :image="$product->photo_url" :sold-out="$product->sold_out" />` |
 | `quantity-stepper` | `label`, `name` (campo oculto), `value`, `min`, `max`, `step`; emite `change` | `<x-dn::quantity-stepper label="Cantidad" name="quantity" :value="1" :min="1" />` |
 
 ### React (`@meridiano`)
@@ -133,7 +133,7 @@ Para pantallas táctiles: van dentro de una zona `.dn-density-touch` (ver [token
 | Componente | Props |
 | --- | --- |
 | `TableTile` | `label`, `status`, `statusLabel`, `icon`, `shape`, `seats`, `meta`, `detail`, `selected`, `alert`, y los de un `<button>` (`onClick`, `style` con la posición) |
-| `ProductTile` | `name`, `price`, `image`, `icon`, `soldOut`, `soldOutLabel`, `layout`, y los de un `<button>` |
+| `ProductTile` | `name`, `price`, `image`, `icon`, `soldOut`, `soldOutLabel`, `layout` (`tile`, `list`, `menu`), `description` y `meta` (solo `menu`), y los de un `<button>` |
 | `QuantityStepper` | `value`, `onChange`, `label`, `min`, `max`, `step`, `disabled` |
 
 ```tsx

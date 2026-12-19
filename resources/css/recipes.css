@@ -1935,6 +1935,67 @@ a.dn-process-label:focus-visible {
     margin-right: 12px;
 }
 
+/*
+ * 0.8.2: la fila de una carta (`--menu`): el nombre, la descripción en dos líneas, una línea de
+ * datos (los alérgenos) y el precio a la izquierda; la foto cuadrada a la derecha, y sin foto
+ * nada (en una carta, un ícono vacío no dice nada). Agotado: la etiqueta va bajo el precio.
+ */
+.dn-product-tile--menu {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 12px;
+}
+
+.dn-product-tile--menu .dn-product-tile-media {
+    order: 2;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    aspect-ratio: auto;
+    border-radius: var(--dn-radius-control);
+}
+
+.dn-product-tile--menu .dn-product-tile-body {
+    justify-content: flex-start;
+    gap: 4px;
+    min-width: 0;
+    padding: 0;
+}
+
+.dn-product-tile--menu .dn-product-tile-name {
+    font-weight: 600;
+}
+
+.dn-product-tile-description {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--dn-text-muted);
+    font-size: 14px;
+    line-height: 1.4;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.dn-product-tile-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    color: var(--dn-text-muted);
+    font-size: 12px;
+}
+
+.dn-product-tile--menu .dn-product-tile-price {
+    margin-top: 4px;
+}
+
+.dn-product-tile--menu .dn-product-tile-flag {
+    position: static;
+    align-self: flex-start;
+}
+
 /* Selector de cantidad (`QuantityStepper`): dos botones cuadrados y la cifra en medio. */
 .dn-stepper {
     display: inline-flex;

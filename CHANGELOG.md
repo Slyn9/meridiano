@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.2 — 2026-12-19
+
+Aditiva: un layout nuevo de `ProductTile`, sin cambios de valores ni de clases existentes.
+
+- **`ProductTile layout="menu"`** / `<x-dn::product-tile layout="menu">`: la fila de una carta para el comensal. A la izquierda, el nombre (en negrita), la descripción en dos líneas como máximo (`description`), una línea de datos como los alérgenos (`meta`) y el precio; a la derecha, la foto cuadrada de 96 px, y sin foto nada. Agotado: deshabilitada, como siempre, con la etiqueta bajo el precio. Clases nuevas `.dn-product-tile--menu`, `.dn-product-tile-description` y `.dn-product-tile-meta`. La usa la carta QR de RestApp. Los layouts `tile` y `list` no cambian. Prueba `tests/operations.test.mjs`.
+
 ## 0.8.1 — 2026-12-13
 
 Aditiva: una receta nueva, sin cambios de valores ni de clases existentes.
